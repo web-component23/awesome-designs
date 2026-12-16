@@ -1,0 +1,135 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Page layout */
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  justify-content: center;
+  align-items: center;
+  background: #f7f7f8;
+  font-family: Inter, Arial, sans-serif;
+  color: #252525;
+}
+
+/* Model picker container */
+.picker {
+  position: relative;
+  width: 220px;
+}
+
+/* Selected model button */
+.picker-button {
+  width: 100%;
+  padding: 12px 14px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  background: #ffffff;
+  border: 1px solid #e5e5e5;
+  border-radius: 9px;
+
+  font-size: 14px;
+  font-weight: 600;
+  color: #252525;
+
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+.picker-button:hover {
+  border-color: #c5c5c5;
+}
+
+/* SVG Chevron */
+.chevron {
+  color: #777777;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+/* Rotate chevron when dropdown is open */
+.picker.active .chevron {
+  transform: rotate(180deg);
+}
+
+/* Dropdown menu */
+.dropdown {
+  position: absolute;
+  top: calc(100% + 7px);
+  left: 0;
+  width: 100%;
+
+  padding: 5px;
+
+  background: #ffffff;
+  border: 1px solid #e5e5e5;
+  border-radius: 9px;
+
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.07);
+
+  /* Hidden state */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease,
+    visibility 0.2s ease;
+
+  z-index: 10;
+}
+
+/* Dropdown visible state */
+.picker.active .dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* Individual model option */
+.model {
+  width: 100%;
+  padding: 11px 10px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+
+  color: #333333;
+  font-size: 13px;
+  text-align: left;
+
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+/* Hover effect */
+.model:hover {
+  background: #f5f5f5;
+}
+
+/* Selected model */
+.model.selected {
+  background: #f5f5f5;
+  font-weight: 600;
+}
+
+/* Selection checkmark */
+.check {
+  color: #555555;
+  font-size: 14px;
+}

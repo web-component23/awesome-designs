@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Model Picker</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <h3>Model Picker</h3>
+    <div class="picker" id="picker">
+      <button class="picker-button" id="pickerButton" type="button">
+        <span id="selectedModel"></span>
+
+        <svg
+          class="chevron"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </button>
+
+      <div class="dropdown" id="dropdown"></div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
