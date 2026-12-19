@@ -1,0 +1,143 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Page layout */
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Inter, Arial, sans-serif;
+
+  background:
+    radial-gradient(circle at 15% 15%, #eeebff, transparent 35%),
+    radial-gradient(circle at 85% 85%, #e8efff, transparent 35%), #f8f9ff;
+}
+
+/* Search container */
+.search-container {
+  width: 56px;
+  height: 56px;
+  overflow: hidden;
+
+  background: #fff;
+  border: 1px solid #e2e1f5;
+  border-radius: 50px;
+
+  box-shadow: 0 12px 30px rgba(67, 56, 202, 0.08);
+
+  transition:
+    width 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.3s ease;
+}
+
+/* Expanded state */
+.search-container.active {
+  width: 340px;
+  border-color: #d8d4ff;
+  box-shadow: 0 15px 40px rgba(99, 102, 241, 0.13);
+}
+
+/* Search form */
+.search-form {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+/* Search input */
+.search-input {
+  flex: 1;
+  min-width: 0;
+  width: 0;
+  padding: 0;
+
+  border: none;
+  outline: none;
+  background: transparent;
+
+  font: inherit;
+  font-size: 14px;
+  color: #272747;
+
+  opacity: 0;
+  transition:
+    opacity 0.25s ease,
+    padding 0.35s ease;
+}
+
+.search-container.active .search-input {
+  padding-left: 20px;
+  opacity: 1;
+}
+
+.search-input::placeholder {
+  color: #a1a1b5;
+}
+
+/* Search button */
+.search-button {
+  width: 54px;
+  height: 54px;
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+
+  border: none;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #818cf8, #6366f1, #4f46e5);
+
+  color: white;
+  cursor: pointer;
+
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.25);
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.search-button:hover {
+  box-shadow: 0 6px 18px rgba(99, 102, 241, 0.35);
+}
+
+.search-button:active {
+  transform: scale(0.94);
+}
+
+.search-icon {
+  transition: transform 0.3s ease;
+}
+
+.search-button:hover .search-icon {
+  transform: scale(1.08);
+}
+
+/* Keyboard focus */
+.search-button:focus-visible {
+  outline: 3px solid #a5b4fc;
+  outline-offset: 3px;
+}
+
+/* Responsive */
+@media (max-width: 400px) {
+  .search-container.active {
+    width: min(340px, calc(100vw - 40px));
+  }
+}
+
+/* Reduced motion */
+/* @media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+} */
