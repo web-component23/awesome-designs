@@ -1,0 +1,113 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Theme */
+:root {
+  --bg: #ffffff;
+}
+
+[data-theme="dark"] {
+  --bg: #262626;
+}
+
+/* Page layout */
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  transition: background 0.4s ease;
+}
+
+/* Switcher layout */
+.theme-switcher {
+  display: flex;
+  align-items: center;
+  gap: 45px;
+}
+
+/* Theme icons */
+.sun-icon,
+.moon-icon {
+  width: 65px;
+  height: 65px;
+  flex-shrink: 0;
+}
+
+.sun-icon {
+  color: #f5a623;
+}
+
+.moon-icon {
+  color: #262626;
+}
+
+[data-theme="dark"] .moon-icon {
+  color: #ffffff;
+}
+
+/* Toggle button */
+.theme-toggle {
+  width: 300px;
+  height: 110px;
+  padding: 9px;
+  border: none;
+  border-radius: 100px;
+  background: #f8f8f8;
+  box-shadow:
+    0 15px 30px rgba(0, 0, 0, 0.15),
+    inset 0 0 0 5px #eeeeee;
+  cursor: pointer;
+}
+
+/* Sliding knob */
+.toggle-knob {
+  display: block;
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  background: #262626;
+  transition: transform 0.4s ease;
+}
+
+/* Dark mode position */
+[data-theme="dark"] .toggle-knob {
+  transform: translateX(190px);
+}
+
+/* Focus */
+.theme-toggle:focus-visible {
+  outline: 3px solid #f5a623;
+  outline-offset: 5px;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .theme-switcher {
+    gap: 18px;
+  }
+
+  .theme-toggle {
+    width: 210px;
+    height: 80px;
+  }
+
+  .toggle-knob {
+    width: 62px;
+    height: 62px;
+  }
+
+  [data-theme="dark"] .toggle-knob {
+    transform: translateX(130px);
+  }
+
+  .sun-icon,
+  .moon-icon {
+    width: 38px;
+    height: 38px;
+  }
+}
