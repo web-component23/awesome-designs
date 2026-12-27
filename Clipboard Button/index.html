@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Editable Modern Copy-to-Clipboard Component</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <main class="stage">
+    <section class="snippet-shell" aria-label="Editable command block">
+      <div class="snippet-card" id="snippetCard">
+        <div class="snippet-meta">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="snippet-title">terminal · editable</span>
+          <span class="snippet-lang">bash</span>
+        </div>
+
+        <div class="snippet-row">
+          <div class="code-wrap">
+            <span class="prompt" aria-hidden="true">$</span>
+            <code class="code-text" id="targetText" contenteditable="true" spellcheck="false" role="textbox"
+              aria-multiline="false" aria-label="Editable command">npx create-next-app@latest my-app</code>
+          </div>
+
+          <button type="button" class="copy-btn" id="copyBtn" aria-label="Copy command to clipboard">
+            <span class="icon-stack" aria-hidden="true">
+              <!-- Clipboard icon -->
+              <svg class="icon icon--copy" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="9" width="13" height="13" rx="2.5" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+
+              <!-- Checkmark icon -->
+              <svg class="icon icon--check" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor"
+                stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+            </span>
+
+            <span class="copy-btn__label" id="copyLabel" aria-live="polite">Copy</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
