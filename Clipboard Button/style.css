@@ -1,0 +1,258 @@
+:root {
+  --bg: #07090e;
+  --card-bg: rgba(17, 21, 32, 0.78);
+  --inner-bg: rgba(7, 10, 18, 0.85);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --text-main: #f1f5f9;
+  --text-dim: #7c8aa5;
+  --accent-a: #6366f1;
+  --accent-b: #06b6d4;
+  --success: #22c55e;
+  --success-bg: rgba(34, 197, 94, 0.14);
+  --danger: #ef4444;
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(
+      circle at 20% 25%,
+      rgba(99, 102, 241, 0.16),
+      transparent 40%
+    ),
+    radial-gradient(circle at 80% 75%, rgba(6, 182, 212, 0.14), transparent 42%);
+  color: var(--text-main);
+  font-family:
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    Segoe UI,
+    Roboto,
+    sans-serif;
+}
+
+.stage {
+  width: min(92vw, 600px);
+}
+
+/* Outer 1px gradient border shell */
+.snippet-shell {
+  padding: 1px;
+  border-radius: 20px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.18),
+    rgba(255, 255, 255, 0.04) 40%,
+    rgba(99, 102, 241, 0.35)
+  );
+  box-shadow: 0 28px 60px -16px rgba(0, 0, 0, 0.75);
+}
+
+.snippet-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-radius: 19px;
+  padding: 16px 18px 18px;
+}
+
+/* Header bar */
+.snippet-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding-inline: 2px;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-b);
+  box-shadow: 0 0 10px var(--accent-b);
+  transition:
+    background-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.snippet-card.is-copied .status-dot {
+  background: var(--success);
+  box-shadow: 0 0 12px var(--success);
+}
+
+.snippet-title {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-dim);
+  letter-spacing: 0.02em;
+}
+
+.snippet-lang {
+  margin-left: auto;
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-dim);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-subtle);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+/* Command row */
+.snippet-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  background: var(--inner-bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: 13px;
+  padding: 9px 9px 9px 15px;
+  transition:
+    border-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+/* Highlight row while editing */
+.snippet-row:focus-within {
+  border-color: rgba(99, 102, 241, 0.55);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.14);
+}
+
+.snippet-card.is-copied .snippet-row {
+  border-color: rgba(34, 197, 94, 0.35);
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.08);
+}
+
+.code-wrap {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.prompt {
+  color: var(--accent-a);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-weight: 700;
+  user-select: none;
+}
+
+.code-text {
+  flex: 1;
+  min-width: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.92rem;
+  color: #e2e8f0;
+  white-space: nowrap;
+  outline: none;
+  cursor: text;
+  caret-color: var(--accent-b);
+  padding: 4px 2px;
+}
+
+.code-text:empty::before {
+  content: "Type a command...";
+  color: var(--text-dim);
+  pointer-events: none;
+}
+
+.copy-btn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 9px;
+  padding: 8px 13px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-main);
+  background: linear-gradient(
+    135deg,
+    rgba(99, 102, 241, 0.25),
+    rgba(6, 182, 212, 0.18)
+  );
+  cursor: pointer;
+  transition:
+    background 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    transform 120ms ease;
+}
+
+.copy-btn:hover {
+  border-color: rgba(255, 255, 255, 0.26);
+  background: linear-gradient(
+    135deg,
+    rgba(99, 102, 241, 0.42),
+    rgba(6, 182, 212, 0.3)
+  );
+}
+
+.copy-btn:active {
+  transform: scale(0.95);
+}
+
+.copy-btn:focus-visible {
+  outline: 2px solid var(--accent-b);
+  outline-offset: 2px;
+}
+
+/* Smooth icon swap */
+.icon-stack {
+  position: relative;
+  width: 17px;
+  height: 17px;
+}
+
+.icon {
+  position: absolute;
+  inset: 0;
+  transition:
+    opacity 200ms ease,
+    transform 260ms var(--ease-spring);
+}
+
+.icon--check {
+  opacity: 0;
+  transform: scale(0.4) rotate(-20deg);
+}
+
+.snippet-card.is-copied .copy-btn {
+  color: #4ade80;
+  background: var(--success-bg);
+  border-color: rgba(34, 197, 94, 0.4);
+}
+
+.snippet-card.is-copied .icon--copy {
+  opacity: 0;
+  transform: scale(0.4) rotate(20deg);
+}
+
+.snippet-card.is-copied .icon--check {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
+.snippet-card.is-error .copy-btn {
+  color: #fca5a5;
+  background: rgba(239, 68, 68, 0.16);
+  border-color: rgba(239, 68, 68, 0.45);
+}
