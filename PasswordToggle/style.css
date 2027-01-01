@@ -1,0 +1,168 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: #f8fbff;
+  font-family: Inter, "Segoe UI", sans-serif;
+  background:
+    radial-gradient(
+      circle at 12% 20%,
+      rgba(45, 212, 191, 0.14),
+      transparent 22rem
+    ),
+    radial-gradient(
+      circle at 88% 82%,
+      rgba(139, 92, 246, 0.16),
+      transparent 24rem
+    ),
+    linear-gradient(135deg, #07131a 0%, #0b1c25 48%, #100d24 100%);
+}
+
+.container {
+  position: relative;
+  width: 90%;
+  min-height: 70vh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid rgba(207, 250, 254, 0.12);
+  border-radius: 28px;
+  background:
+    radial-gradient(
+      ellipse at 50% 115%,
+      rgba(45, 212, 191, 0.18),
+      transparent 34%
+    ),
+    radial-gradient(
+      ellipse at 100% 0%,
+      rgba(139, 92, 246, 0.2),
+      transparent 40%
+    ),
+    linear-gradient(145deg, rgba(17, 44, 55, 0.96), rgba(8, 18, 31, 0.98));
+  backdrop-filter: blur(18px);
+}
+
+.container::before,
+.container::after {
+  content: "";
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  border: 1px solid rgba(165, 243, 252, 0.14);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.container::before {
+  top: -92px;
+  left: -65px;
+}
+
+.container::after {
+  right: -70px;
+  bottom: -110px;
+  width: 230px;
+  height: 230px;
+  border-color: rgba(196, 181, 253, 0.16);
+}
+
+.password-box {
+  position: relative;
+  z-index: 1;
+  width: 65%;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  border: 1px solid rgba(207, 250, 254, 0.24);
+  border-radius: 100px;
+  padding: 0 35px;
+  background: rgba(3, 12, 18, 0.58);
+  backdrop-filter: blur(12px);
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease,
+    transform 0.25s ease;
+}
+
+.password-box:focus-within {
+  border-color: rgba(103, 232, 249, 0.78);
+  background: rgba(3, 12, 18, 0.72);
+  transform: translateY(-2px);
+}
+
+.password-box input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #f8fbff;
+  font-size: 28px;
+  letter-spacing: 0.02em;
+}
+
+.password-box input::placeholder {
+  color: #93a9b5;
+  opacity: 1;
+}
+
+.password-box button {
+  display: grid;
+  place-items: center;
+  border: none;
+  background: transparent;
+  color: #a5f3fc;
+  cursor: pointer;
+  padding: 8px;
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.password-box button:hover {
+  color: #67e8f9;
+  transform: scale(1.08);
+}
+
+.password-box svg {
+  width: 48px;
+  height: 48px;
+}
+
+#eye {
+  display: none;
+}
+
+.password-box button:focus-visible {
+  outline: 2px solid #67e8f9;
+  outline-offset: 5px;
+  border-radius: 8px;
+}
+
+@media (max-width: 600px) {
+  .container {
+    width: 92%;
+  }
+
+  .password-box {
+    width: 85%;
+    height: 85px;
+    padding: 0 5%;
+  }
+
+  .password-box input {
+    font-size: 22px;
+  }
+
+  .password-box svg {
+    width: 35px;
+    height: 35px;
+  }
+}
